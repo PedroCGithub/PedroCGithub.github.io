@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro — Portfólio GitHub</title>
+<meta name="description" content="Estudante de Ciência da Computação no Mackenzie. Repositórios e projetos de Pedro (PedroCGithub).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  [data-theme="paper"] {
+    --bg: #f7f5f0; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6a64;
+    --line: #e2dfd6; --accent: #b4491f; --chip: #efece3;
+  }
+  [data-theme="linen"] {
+    --bg: #ece4d6; --surface: #f6f0e4; --text: #2a241b; --muted: #766c5a;
+    --line: #d8ccb7; --accent: #7a5c2e; --chip: #e2d8c5;
+  }
+  :root, [data-theme="night"] {
+    --bg: #14161a; --surface: #1c1f25; --text: #e8e6e1; --muted: #8d9099;
+    --line: #2b2f37; --accent: #e8a35b; --chip: #242830;
+  }
+  :root { --pad: 18px; }
+  [data-density="compact"]  { --pad: 11px; }
+  [data-density="normal"]   { --pad: 18px; }
+  [data-density="spacious"] { --pad: 28px; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif; line-height: 1.55;
+    transition: background .25s, color .25s;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  h1.brand { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(2.4rem, 7vw, 3.6rem); letter-spacing: -0.02em; line-height: 1; }
+  h1.brand em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .tagline { margin-top: 12px; color: var(--muted); max-width: 520px; }
+  .avatar { width: 84px; height: 84px; border-radius: 50%; border: 1px solid var(--line); object-fit: cover; background: var(--chip); }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  @media (max-width: 680px) { .about { grid-template-columns: 1fr; } }
+  .about h2 { font-family: 'JetBrains Mono', monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  .about ul { list-style: none; }
+  .about li { padding: 4px 0; font-size: .95rem; }
+  .about li span { color: var(--muted); display: inline-block; min-width: 92px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: var(--chip); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; font-size: .85rem; }
+  .links { display: flex; gap: 18px; margin-top: 22px; flex-wrap: wrap; font-size: .92rem; }
+  .links a { border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+  .links a:hover { color: var(--accent); }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 26px 0 14px; }
+  .toolbar h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.5rem; }
+  .toolbar h2 small { font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: .75rem; color: var(--muted); margin-left: 8px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type=search] {
+    background: var(--surface); border: 1px solid var(--line); color: var(--text);
+    padding: 8px 12px; border-radius: 8px; font: inherit; font-size: .9rem; width: 200px;
+  }
+  input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .seg button { background: none; border: 0; color: var(--muted); padding: 7px 12px; font: inherit; font-size: .82rem; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--text); color: var(--bg); }
+  .seg-label { font-family: 'JetBrains Mono', monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 18px; }
+  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 4px 12px; border-radius: 999px; font-size: .8rem; cursor: pointer; font-family: inherit; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Repos */
+  #repos { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  #repos.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; border-top: 0; }
+  .repo { display: block; padding: var(--pad) 4px; border-bottom: 1px solid var(--line); transition: background .15s, transform .15s; }
+  .repo:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .repo:hover .name { color: var(--accent); }
+  #repos.grid .repo { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--pad); }
+  #repos.grid .repo:hover { transform: translateY(-2px); }
+  .repo .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.15rem; }
+  .date { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+  .desc { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  .meta { margin-top: 8px; display: flex; gap: 14px; align-items: center; font-size: .8rem; color: var(--muted); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--muted); }
+  .empty, .loading { padding: 40px 0; color: var(--muted); text-align: center; }
+
+  footer { margin-top: 56px; padding: 22px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a:hover { color: var(--accent); }
+
+  /* Theme picker */
+  .themes { display: flex; gap: 8px; align-items: center; }
+  .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+  .sw.on { border-color: var(--accent); }
+  .sw[data-t="paper"] { background: #f7f5f0; }
+  .sw[data-t="linen"] { background: #d8ccb7; }
+  .sw[data-t="night"] { background: #14161a; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1 class="brand">Pedro<em>Git</em></h1>
+        <p class="tagline">Estudante de Ciência da Computação no Mackenzie. Aqui ficam meus projetos acadêmicos e estudos, principalmente em C, Python e dados.</p>
+      </div>
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/178388801?s=200&v=4" alt="Foto de perfil de Pedro">
+    </div>
+
+    <div class="about">
+      <div>
+        <h2>Sobre</h2>
+        <ul>
+          <li><span>Local</span>São Paulo, Brasil 🇧🇷</li>
+          <li><span>Graduação</span>Ciência da Computação · Mackenzie</li>
+          <li><span>Atualmente</span>Estágio no Itaú</li>
+          <li><span>Foco</span>Programação de dados</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Interesses</h2>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">C</span>
+          <span class="tag">Análise de dados</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/PedroCGithub" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:pedro.casas.pequeno@gmail.com">E-mail ↗</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="toolbar">
+      <h2>Repositórios<small id="count"></small></h2>
+      <div class="controls">
+        <input type="search" id="q" placeholder="Buscar…" aria-label="Buscar repositórios">
+        <div class="seg" id="layoutSeg">
+          <button data-layout="list" class="on">Lista</button>
+          <button data-layout="grid">Grade</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar" style="padding-top:0">
+      <div class="controls">
+        <span class="seg-label">Paleta</span>
+        <div class="themes">
+          <button class="sw" data-t="paper" title="Paper" aria-label="Paleta Paper"></button>
+          <button class="sw" data-t="linen" title="Linen" aria-label="Paleta Linen"></button>
+          <button class="sw on" data-t="night" title="Night" aria-label="Paleta Night"></button>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="seg-label">Densidade</span>
+        <div class="seg" id="densitySeg">
+          <button data-d="compact">Compacto</button>
+          <button data-d="normal" class="on">Normal</button>
+          <button data-d="spacious">Espaçoso</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div id="repos"><div class="loading">Carregando repositórios…</div></div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Pedro · <a href="https://github.com/PedroCGithub" target="_blank" rel="noopener">@PedroCGithub</a></span>
+    <span>Dados via API pública do GitHub</span>
+  </footer>
+</div>
+
+<script>
+const USER = 'PedroCGithub';
+const PROFILE_REPO = 'PedroCGithub';
+
+// Mostrado se a API do GitHub estiver indisponível (limite de requisições, offline etc.)
+const FALLBACK = [
+  { name: 'Projeto-PBM', description: 'Projeto acadêmico em C que codifica imagens binárias em arquivos PBM ou por dados informados manualmente', language: 'C' },
+  { name: 'Projetos-Python-Dados', description: 'Projetos acadêmicos em Python envolvendo análise de dados e implementação de gráficos', language: 'Jupyter Notebook' },
+  { name: 'Enderecamento-Direto', description: 'Exercício de aula: ordenação de vetor com inteiros de 0 a 99 usando endereçamento direto', language: 'C' },
+  { name: 'Projeto-2---idioma', description: '', language: 'C' },
+  { name: 'Tarefa-3---Radixsort', description: 'RadixSort', language: 'C' },
+];
+
+const LANG_COLORS = {
+  'C': '#555555', 'Python': '#3572A5', 'Jupyter Notebook': '#DA5B0B', 'Kotlin': '#A97BFF',
+  'Java': '#b07219', 'JavaScript': '#f1e05a', 'HTML': '#e34c26', 'CSS': '#563d7c',
+  'C++': '#f34b7d', 'TypeScript': '#3178c6', 'Shell': '#89e051'
+};
+
+let repos = [], activeLang = 'all', query = '';
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+
+function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }).replace('.', '');
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render() {
+  const list = repos.filter(r =>
+    (activeLang === 'all' || r.language === activeLang) &&
+    (r.name + ' ' + (r.description || '')).toLowerCase().includes(query)
+  );
+  $('#count').textContent = list.length + ' de ' + repos.length;
+  const el = $('#repos');
+  if (!list.length) { el.innerHTML = '<div class="empty">Nenhum repositório encontrado.</div>'; return; }
+  el.innerHTML = list.map(r => `
+    <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+      <div class="head">
+        <span class="name">${esc(r.name)}</span>
+        <span class="date">${fmtDate(r.pushed_at)}</span>
+      </div>
+      ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
+      <div class="meta">
+        ${r.language ? `<span><i class="dot" style="background:${LANG_COLORS[r.language] || 'var(--muted)'}"></i>${esc(r.language)}</span>` : ''}
+        ${r.stargazers_count ? `<span>★ ${r.stargazers_count}</span>` : ''}
+      </div>
+    </a>`).join('');
+}
+
+function renderFilters() {
+  const langs = [...new Set(repos.map(r => r.language).filter(Boolean))].sort();
+  $('#filters').innerHTML = ['all', ...langs].map(l =>
+    `<button class="chip ${l === activeLang ? 'on' : ''}" data-l="${esc(l)}">${l === 'all' ? 'Todos' : esc(l)}</button>`
+  ).join('');
+}
+
+async function init() {
+  $('#year').textContent = new Date().getFullYear();
+  try {
+    const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    repos = data.filter(r => !r.fork && r.name !== PROFILE_REPO)
+                .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+  } catch (e) {
+    repos = FALLBACK.map(r => ({ ...r, html_url: `https://github.com/${USER}/${r.name}` }));
+  }
+  renderFilters();
+  render();
+}
+
+// Eventos
+$('#q').addEventListener('input', e => { query = e.target.value.toLowerCase().trim(); render(); });
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  activeLang = b.dataset.l; renderFilters(); render();
+});
+$('#layoutSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  setLayout(b.dataset.layout);
+});
+$('#densitySeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  setDensity(b.dataset.d);
+});
+document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+
+function setLayout(l) {
+  $('#repos').classList.toggle('grid', l === 'grid');
+  document.querySelectorAll('#layoutSeg button').forEach(b => b.classList.toggle('on', b.dataset.layout === l));
+  save('layout', l);
+}
+function setDensity(d) {
+  root.dataset.density = d;
+  document.querySelectorAll('#densitySeg button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
+  save('density', d);
+}
+function setTheme(t) {
+  root.dataset.theme = t;
+  document.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  save('theme', t);
+}
+
+setTheme(load('theme', 'night'));
+setDensity(load('density', 'normal'));
+setLayout(load('layout', 'list'));
+init();
+</script>
+</body>
+</html>
