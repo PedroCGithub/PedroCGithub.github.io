@@ -97,11 +97,15 @@
   }
   body.has-panel .deck-wrap { transform: translateX(calc(-1 * min(23vw, 300px))); }
 
+  /* frase de abertura acima das teclas */
+  .lead { margin-bottom: 30px; max-width: 460px; text-align: center; text-wrap: balance; font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(1.15rem, 2.1vw, 1.5rem); line-height: 1.25; letter-spacing: -0.01em; }
+  .lead span { display: block; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+
   /* Os contêineres 3D não recebem clique: só o .k-hit de cada tecla.
      (Sem isso, a caixa plana do .tilt fica na frente do lado do deck que "afasta" e bloqueia as teclas.) */
   .tilt { transform-style: preserve-3d; transition: transform .25s ease-out; pointer-events: none; }
   .deck {
-    position: relative; width: clamp(300px, min(40vw, 62vh), 500px); pointer-events: none;
+    position: relative; width: clamp(280px, min(40vw, 52vh), 500px); pointer-events: none;
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px;
     border-radius: 26px; border: 1px solid var(--line);
     background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--surface) 82%, #000));
@@ -168,6 +172,8 @@
   }
 
   .k-icon { width: 54%; aspect-ratio: 1; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .k-svg { width: 50%; aspect-ratio: 1; display: grid; place-items: center; pointer-events: none; color: color-mix(in srgb, var(--cap), #000 22%); }
+  .k-svg svg { width: 100%; height: 100%; }
   .k-mono { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(1.1rem, 2.6vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.3; color: #2b2b28; }
   .k-name { font-family: 'JetBrains Mono', monospace; font-size: .6rem; text-transform: uppercase; letter-spacing: .09em; color: #56564f; transition: color .25s; max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .key.on .k-name { color: color-mix(in srgb, var(--cap), #000 25%); }
@@ -177,11 +183,13 @@
   }
   .k-count { position: absolute; top: 6px; right: 8px; font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: #85857c; display: none; }
   .k-count.show { display: block; }
+  /* "em breve" entra no fluxo da tecla (embaixo do nome), então nunca sobrepõe o texto, nem em telas pequenas */
   .k-soon {
-    position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; display: none;
+    display: none; margin-top: -2px; text-align: center; line-height: 1;
     font-family: 'JetBrains Mono', monospace; font-size: .5rem; text-transform: uppercase; letter-spacing: .08em; color: #c2410c;
   }
   .key.soon .k-soon { display: block; }
+  .key.soon .k-icon { width: 44%; }
   .key.soon .k-icon, .key.soon .k-mono { opacity: .55; filter: grayscale(.6); }
   .key.soon .k-name { opacity: .7; }
 
@@ -258,11 +266,15 @@
   .plinks a { border-bottom: 1px solid var(--accent); padding-bottom: 1px; transition: color .2s; }
   .plinks a:hover { color: var(--accent); }
   .note { color: var(--muted); font-size: .8rem; font-style: italic; }
+  .svc + .svc { margin-top: 14px; }
+  .svc .card-t { font-size: 1rem; }
 
   /* ---------- Mobile ---------- */
   @media (max-width: 820px) {
     .deck { width: min(86vw, 420px); padding: 16px; gap: 10px; }
     body.has-panel .deck-wrap { transform: translateY(-21vh) scale(.72); }
+    .lead { transition: opacity .4s; }
+    body.has-panel .lead { opacity: 0; }
     body.has-panel .deck { transform: rotateX(18deg) rotateY(0deg); }
     .panel {
       left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 54vh; border-radius: 18px 18px 0 0; border-bottom: 0;
@@ -307,6 +319,7 @@
 
   <div class="scene">
     <div class="deck-wrap">
+      <p class="lead"><span>Minha stack</span>Estes são os meus projetos. Explore como quiser!</p>
       <div class="tilt" id="tilt">
         <div class="deck" id="deck" role="group" aria-label="Minha stack"></div>
       </div>
@@ -336,8 +349,17 @@ const PROFILE_REPO = 'PedroCGithub';
 //  kind  = 'repos' (padrão: lista repositórios), 'profile' (GitHub / sobre mim) ou 'work' (estágio)
 //  srcs  = lista de arquivos de imagem próprios (tenta um por um); se nenhum carregar, aparece a sigla
 //  shortcut = letra do teclado que aperta a tecla
+//  svg   = ícone desenhado direto em SVG (usado na tecla "Meu perfil")
+//  soonTag / soonHead / soonText = textos do painel das teclas "soon" (sem repositórios)
+// Ordem das teclas: Meu perfil, Estágio, stack, (linguagens extras do seu perfil), AWS, Swift.
 const ICON_BASE = 'https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/';
+const PERSON_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="21" r="11"/><path d="M9 55c0-13 10.5-21 23-21s23 8 23 21v2H9z"/></svg>';
 const KEYS = [
+  { id: 'perfil', mono: 'Eu',  name: 'Meu perfil', title: 'Meu perfil',     svg: PERSON_SVG,                                  color: '#14a3a3', langs: [], kind: 'profile', shortcut: 'M',
+    blurb: 'Quem sou eu, meu GitHub e destaques.' },
+  // Para o logo do Itaú: coloque o arquivo oficial em assets/itau.svg (ou assets/itau.png) ao lado deste index.html.
+  { id: 'estagio',mono: 'Itaú',name: 'Estágio', title: 'Estágio · Itaú',   srcs: ['assets/itau.svg', 'assets/itau.png'],      color: '#ec7000', langs: [], kind: 'work', shortcut: 'E',
+    blurb: 'Agentes de IA e projetos internos.' },
   { id: 'c',      mono: 'C',   name: 'C',       title: 'C',                icon: 'c/c-original',                              color: '#5b73e8', langs: ['C'],  shortcut: 'C',
     blurb: 'Projetos acadêmicos: imagens PBM, ordenação e algoritmos.' },
   { id: 'python', mono: 'Py',  name: 'Python',  title: 'Python',           icon: 'python/python-original',                    color: '#3b7bbf', langs: ['Python', 'Jupyter Notebook'], shortcut: 'P',
@@ -346,16 +368,20 @@ const KEYS = [
     blurb: 'Notebooks de análise e visualização de dados.' },
   { id: 'kotlin', mono: 'Kt',  name: 'Kotlin',  title: 'Kotlin',           icon: 'kotlin/kotlin-original',                    color: '#7f52ff', langs: ['Kotlin'], shortcut: 'K',
     blurb: 'Aplicativos Android.' },
-  { id: 'swift',  mono: 'Sw',  name: 'Swift',   title: 'Swift',            icon: 'swift/swift-original',                      color: '#f05138', langs: ['Swift'], soon: true, shortcut: 'S',
-    blurb: 'Em estudo. Projetos em breve.' },
+  // As teclas de linguagens extras (Java, HTML...) entram aqui, antes do AWS e do Swift.
   { id: 'aws',    mono: 'AWS', name: 'AWS',     title: 'AWS',              icon: 'amazonwebservices/amazonwebservices-plain', color: '#3a4a5f', langs: [],        soon: true, shortcut: 'A',
-    blurb: 'Em estudo. Projetos em breve.' },
-  // As teclas de linguagens extras (Java, HTML...) entram aqui, antes das duas abaixo.
-  { id: 'github', mono: 'GH',  name: 'GitHub',  title: 'GitHub',           icon: 'github/github-original',                    color: '#2da44e', langs: [], kind: 'profile', shortcut: 'G',
-    blurb: 'Meu perfil, sobre mim e destaques.' },
-  // Para o logo do Itaú: coloque o arquivo oficial em assets/itau.svg (ou assets/itau.png) ao lado deste index.html.
-  { id: 'estagio',mono: 'Itaú',name: 'Estágio', title: 'Estágio · Itaú',   srcs: ['assets/itau.svg', 'assets/itau.png'],      color: '#ec7000', langs: [], kind: 'work', shortcut: 'E',
-    blurb: 'Agentes de IA e projetos internos.' },
+    blurb: 'Projetos internos do Itaú com S3, Glue e Athena.',
+    soonTag: 'projetos internos', soonHead: 'Projetos internos do Itaú', soonText: 'Como fluxo de análise de dados e consultas.',
+    // Visão geral do que já usei na AWS (aparece no painel; edite à vontade)
+    servicesTitle: 'O que já usei',
+    services: [
+      { name: 'S3',     text: 'Armazenamento dos dados das planilhas.' },
+      { name: 'Glue',   text: 'Fluxos em script Python para a distribuição de tickets do Dynamics, para boletos pendentes da área e fluxos rápidos de consulta de informações.' },
+      { name: 'Athena', text: 'Consulta de bases democratizadas.' },
+    ] },
+  { id: 'swift',  mono: 'Sw',  name: 'Swift',   title: 'Swift',            icon: 'swift/swift-original',                      color: '#f05138', langs: ['Swift'], soon: true, shortcut: 'S',
+    blurb: 'Quero aprender: conheci em oficinas da faculdade.',
+    soonTag: 'quero aprender', soonHead: 'Quero aprender', soonText: 'Só tive contato com Swift por meio de palestras e oficinas da faculdade na Apple Academy.' },
 ];
 const BASE_LANGS = new Set(KEYS.flatMap(k => k.langs));
 
@@ -445,7 +471,9 @@ function buildDeck() {
         ${[0, 1, 2, 3, 4, 5, 6].map(n => `<i class="k-l" style="--i:${n}"></i>`).join('')}
         <div class="k-face" aria-hidden="true">
           ${k.shortcut ? `<span class="k-legend">${esc(k.shortcut)}</span>` : ''}
-          ${srcsOf(k).length
+          ${k.svg
+            ? `<span class="k-svg">${k.svg}</span>`
+            : srcsOf(k).length
             ? `<img class="k-icon" data-i="0" src="${esc(srcsOf(k)[0])}" alt="" draggable="false" referrerpolicy="no-referrer">`
             : `<span class="k-mono">${esc(k.mono)}</span>`}
           <span class="k-name">${esc(k.name)}</span>
@@ -465,7 +493,7 @@ function buildDeck() {
     hit.addEventListener('focus', () => { if (hit.matches(':focus-visible')) showTip(hit, key); });
     hit.addEventListener('blur', hideTip);
     // se o ícone não carregar, tenta o próximo arquivo da lista; se nenhum carregar, mostra a sigla
-    const img = el.querySelector('.k-icon');
+    const img = el.querySelector('img.k-icon');
     if (img) img.addEventListener('error', () => {
       const list = srcsOf(key), next = +img.dataset.i + 1;
       if (next < list.length) { img.dataset.i = next; img.src = list[next]; return; }
@@ -501,7 +529,7 @@ function addExtraKeys() {
   const counts = {};
   repos.forEach(r => { if (r.language && !BASE_LANGS.has(r.language)) counts[r.language] = (counts[r.language] || 0) + 1; });
   const extras = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, MAX_EXTRA_KEYS);
-  const at = KEYS.findIndex(k => k.kind);   // as teclas GitHub e Estágio ficam sempre por último
+  const at = KEYS.findIndex(k => k.soon);   // as extras entram logo antes do AWS (que fica em penúltimo) e do Swift (último)
   KEYS.splice(at, 0, ...extras.map(([lang, n]) => ({
     id: 'x-' + lang.toLowerCase().replace(/[^a-z0-9]+/g, '-'), mono: lang.slice(0, 2), name: lang, title: lang,
     icon: EXTRA_ICONS[lang] || null, color: LANG_COLORS[lang] || '#6b7280', langs: [lang],
@@ -554,8 +582,16 @@ function renderPanel() {
   if (key.kind === 'work') return renderWork(out);
 
   if (key.soon) {
-    $('#pCount').textContent = 'em breve';
-    out.innerHTML = `<div class="empty"><strong>Em breve</strong>Ainda estou estudando ${esc(key.name)}. Os projetos vão aparecer aqui.</div>`;
+    $('#pCount').textContent = key.soonTag || 'em breve';
+    if (key.services) {   // AWS: texto de abertura + visão dos serviços já usados
+      secN = 0;
+      out.innerHTML =
+        sec(`<div class="card-t">${esc(key.soonHead)}</div><p class="card-p">${esc(key.soonText)}</p>`) +
+        sec(`<h3>${esc(key.servicesTitle || 'Serviços')}</h3>` + key.services.map(s =>
+          `<div class="svc"><div class="card-t">${esc(s.name)}</div><p class="card-p">${esc(s.text)}</p></div>`).join(''));
+      return;
+    }
+    out.innerHTML =`<div class="empty"><strong>${esc(key.soonHead || 'Em breve')}</strong>${esc(key.soonText || `Ainda estou estudando ${key.name}. Os projetos vão aparecer aqui.`)}</div>`;
     return;
   }
   if (repos === null) {
